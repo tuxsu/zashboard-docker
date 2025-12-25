@@ -72,6 +72,7 @@ jobs:
       - name: Get Version
         id: version
         run: |
+          set -eux
           VERSION=$(curl -s $REPO_URL_API/releases/latest | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p')
           echo "version=${VERSION:-v0.0.0}" >> $GITHUB_OUTPUT
 
